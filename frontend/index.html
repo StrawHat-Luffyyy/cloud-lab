@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: sans-serif; padding: 20px;">
+    <img id="logo" src="" alt="S3 Logo" height="50"> 
+    <h1>My Notes</h1>
+    <a href="add.html">Go to Add Note Page</a>
+    <ul id="list"></ul>
+
+    <script>
+        // Use the relative path to be routed through Nginx
+        fetch('http://' + window.location.hostname + ':5000/api/notes')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('list').innerHTML = data.map(n => `<li>${n.text}</li>`).join('');
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: sans-serif; padding: 20px;">
+    <h1>Add a Note</h1>
+    <a href="index.html">Back to Notes</a><br><br>
+    
+    <input type="text" id="noteText" placeholder="Enter note...">
+    <button onclick="addNote()">Save</button>
+
+    <script>
+        function addNote() {
+            const text = document.getElementById('noteText').value;
+            fetch('http://' + window.location.hostname + ':5000/api/notes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text })
+            }).then(() => window.location.href = 'index.html');
+        }
+    </script>
+</body>
+</html>
